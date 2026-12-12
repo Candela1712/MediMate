@@ -1,41 +1,103 @@
 package com.candelaortuno.medimate
 
 import android.os.Bundle
-import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import com.candelaortuno.medimate.databinding.FragmentMedicamentsBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class MedicamentsFragment : Fragment(R.layout.fragment_medicaments) {
+class MedicamentsFragment : Fragment() {
+
+    private var _binding: FragmentMedicamentsBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: MedicamentsViewModel by activityViewModels()
+    private lateinit var adapter: MedicamentsAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMedicamentsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val rvMedicaments = view.findViewById<RecyclerView>(R.id.rvMedicaments)
-        rvMedicaments.layoutManager = LinearLayoutManager(requireContext())
-        rvMedicaments.adapter = MedicamentsAdapter(
-            medicamentsProva(),
+
+        adapter = MedicamentsAdapter(
+            emptyList(),
             onModificar = { medicament ->
-                Log.i("MediMate", "Modificar: ${medicament.nom}")
-                Toast.makeText(requireContext(), "Modificar ${medicament.nom}", Toast.LENGTH_SHORT).show()
+                val missatge = getString(R.string.meds_toast_modify, medicament.nom)
+                Toast.makeText(requireContext(), missatge, Toast.LENGTH_SHORT).show()
             },
             onEliminar = { medicament ->
-                Log.i("MediMate", "Eliminar: ${medicament.nom}")
-                Toast.makeText(requireContext(), "Eliminar ${medicament.nom}", Toast.LENGTH_SHORT).show()
+                confirmarEliminar(medicament)
             }
         )
+        binding.rvMedicaments.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvMedicaments.adapter = adapter
 
-        view.findViewById<View>(R.id.btnAddMed).setOnClickListener {
-            Log.i("MediMate", "Afegir medicament")
-            Toast.makeText(requireContext(), "Afegir medicament", Toast.LENGTH_SHORT).show()
+        restaurarFiltres()
+
+        viewModel.medicaments.observe(viewLifecycleOwner) { llista ->
+            adapter.actualitzarLlista(llista)
+        }
+
+        binding.etSearch.doAfterTextChanged { text ->
+            viewModel.cercar(text.toString())
+        }
+
+        binding.chipGroupFilters.setOnCheckedStateChangeListener { _, checkedIds ->
+            val motiu = when (checkedIds.firstOrNull()) {
+                R.id.chipHeadache -> getString(R.string.meds_filter_headache)
+                R.id.chipPain -> getString(R.string.meds_filter_pain)
+                R.id.chipStomach -> getString(R.string.meds_filter_stomach)
+                R.id.chipFever -> getString(R.string.meds_filter_fever)
+                else -> null
+            }
+            viewModel.filtrarPerMotiu(motiu)
+        }
+
+        binding.btnAddMed.setOnClickListener {
+            Toast.makeText(requireContext(), R.string.meds_toast_add, Toast.LENGTH_SHORT).show()
         }
     }
 
-    private fun medicamentsProva(): List<Medicament> = listOf(
-        Medicament("Paracetamol", "Dolor", "08:00", "1 comprimit"),
-        Medicament("Ibuprofèn", "Mal de cap", "14:00", "Amb menjar"),
-        Medicament("Omeprazol", "Estómac", "09:00", "En dejú"),
-        Medicament("Paracetamol", "Febre", "21:00", "1 comprimit")
-    )
+    private fun restaurarFiltres() {
+        binding.etSearch.setText(viewModel.textCerca)
+        val chipId = when (viewModel.motiuSeleccionat) {
+            getString(R.string.meds_filter_headache) -> R.id.chipHeadache
+            getString(R.string.meds_filter_pain) -> R.id.chipPain
+            getString(R.string.meds_filter_stomach) -> R.id.chipStomach
+            getString(R.string.meds_filter_fever) -> R.id.chipFever
+            else -> R.id.chipAll
+        }
+        binding.chipGroupFilters.check(chipId)
+    }
+
+    private fun confirmarEliminar(medicament: Medicament) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.meds_delete_title, medicament.nom))
+            .setMessage(R.string.meds_delete_message)
+            .setPositiveButton(R.string.meds_delete_yes) { _, _ ->
+                viewModel.eliminar(medicament)
+                val missatge = getString(R.string.meds_toast_deleted, medicament.nom)
+                Toast.makeText(requireContext(), missatge, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.meds_delete_no, null)
+            .show()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_toast_add">Afegir medicament</string>
+    <string name="meds_toast_modify">Modificar %1$s</string>
+    <string name="meds_toast_deleted">S\'ha eliminat %1$s</string>
+    <string name="meds_delete_title">Eliminar %1$s?</string>
+    <string name="meds_delete_message">Aquesta acció no es pot desfer.</string>
+    <string name="meds_delete_yes">Sí, eliminar</string>
+    <string name="meds_delete_no">Cancel·lar</string>
+    <string name="meds_item_description">%1$s, per a %2$s, %3$s</string>
+</resources>
