@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="motius">
+        <item>@string/meds_filter_headache</item>
+        <item>@string/meds_filter_pain</item>
+        <item>@string/meds_filter_stomach</item>
+        <item>@string/meds_filter_fever</item>
+    </string-array>
+</resources>

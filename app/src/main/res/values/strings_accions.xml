@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_med_title">Modificar medicament</string>
+    <string name="meds_toast_saved">S\'ha desat %1$s</string>
+    <string name="today_take_description">Ho he près: %1$s</string>
+    <string name="error_med_nom_buit">Escriu el nom del medicament</string>
+    <string name="error_motiu_buit">Tria per a què el prens</string>
+    <string name="error_password_sense_numero">La contrasenya ha de tenir almenys un número</string>
+    <string name="error_password_sense_lletra">La contrasenya ha de tenir almenys una lletra</string>
+</resources>

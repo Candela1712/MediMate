@@ -34,7 +34,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_back">
@@ -50,7 +50,8 @@
                 style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/med_name_label">
+                android:hint="@string/med_name_label"
+                app:placeholderText="@string/med_name_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_name"
@@ -58,8 +59,7 @@
                     android:layout_height="wrap_content"
                     android:importantForAutofill="no"
                     android:inputType="textCapSentences"
-                    android:minHeight="48dp"
-                    android:text="@string/med_name_hint" />
+                    android:minHeight="48dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -71,13 +71,13 @@
                 android:hint="@string/med_reason_label"
                 app:helperText="@string/med_reason_helper">
 
-                <AutoCompleteTextView
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/dd_reason"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none"
                     android:minHeight="48dp"
-                    android:text="@string/med_reason_example"
+                    app:simpleItems="@array/motius"
                     tools:ignore="LabelFor" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -129,7 +129,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/med_max_label"
-                app:helperText="@string/med_max_helper">
+                app:helperText="@string/med_max_helper"
+                app:placeholderText="@string/med_max_example">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_max"
@@ -137,8 +138,7 @@
                     android:layout_height="wrap_content"
                     android:importantForAutofill="no"
                     android:inputType="text"
-                    android:minHeight="48dp"
-                    android:text="@string/med_max_example" />
+                    android:minHeight="48dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -147,7 +147,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="@string/med_notes_label">
+                android:hint="@string/med_notes_label"
+                app:placeholderText="@string/med_notes_example">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_notes"
@@ -155,8 +156,7 @@
                     android:layout_height="wrap_content"
                     android:importantForAutofill="no"
                     android:inputType="textMultiLine|textCapSentences"
-                    android:minHeight="48dp"
-                    android:text="@string/med_notes_example" />
+                    android:minHeight="48dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <Button
@@ -177,13 +177,4 @@
                 android:textColor="@color/danger" />
         </LinearLayout>
     </ScrollView>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_nav"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/menu_bottom_nav" />
 </androidx.constraintlayout.widget.ConstraintLayout>

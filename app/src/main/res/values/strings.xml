@@ -18,7 +18,7 @@
     <string name="register_email_label">Correu electrònic</string>
     <string name="register_email_hint">nom@correu.cat</string>
     <string name="register_password_label">Contrasenya</string>
-    <string name="register_password_hint">Mínim 8 caràcters</string>
+    <string name="register_password_hint">Mínim 8 caràcters, amb lletres i números</string>
     <string name="register_privacy_note">Les teves dades de salut es guarden només en aquest mòbil.</string>
     <string name="register_button">Crear compte</string>
     <string name="register_already_have_account">Ja tinc un compte</string>
@@ -44,7 +44,6 @@
     <string name="med_name_hint">Ex.: Ibuprofèn</string>
     <string name="med_reason_label">Per a què el prens?</string>
     <string name="med_reason_helper">Els teus medicaments es poden agrupar segons el motiu.</string>
-    <string name="med_reason_example">Mal de cap</string>
     <string name="med_when_label">Quan el prens?</string>
     <string name="med_when_fixed">A hores fixes</string>
     <string name="med_when_as_needed">Només quan el necessiti</string>

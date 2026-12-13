@@ -10,7 +10,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.candelaortuno.medimate.databinding.FragmentMedicamentsBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MedicamentsFragment : Fragment() {
 
@@ -34,13 +33,8 @@ class MedicamentsFragment : Fragment() {
 
         adapter = MedicamentsAdapter(
             emptyList(),
-            onModificar = { medicament ->
-                val missatge = getString(R.string.meds_toast_modify, medicament.nom)
-                Toast.makeText(requireContext(), missatge, Toast.LENGTH_SHORT).show()
-            },
-            onEliminar = { medicament ->
-                confirmarEliminar(medicament)
-            }
+            onModificar = { medicament -> obrirFormulari(medicament) },
+            onEliminar = { medicament -> eliminarAmbConfirmacio(medicament) }
         )
         binding.rvMedicaments.layoutManager = LinearLayoutManager(requireContext())
         binding.rvMedicaments.adapter = adapter
@@ -66,8 +60,22 @@ class MedicamentsFragment : Fragment() {
             viewModel.filtrarPerMotiu(motiu)
         }
 
-        binding.btnAddMed.setOnClickListener {
-            Toast.makeText(requireContext(), R.string.meds_toast_add, Toast.LENGTH_SHORT).show()
+        binding.btnAddMed.setOnClickListener { obrirFormulari(null) }
+    }
+
+    private fun obrirFormulari(medicament: Medicament?) {
+        viewModel.seleccionarPerEditar(medicament)
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, NewMedicationFragment())
+            .addToBackStack(null)
+            .commit()
+    }
+
+    private fun eliminarAmbConfirmacio(medicament: Medicament) {
+        mostrarDialegEliminar(requireContext(), medicament) {
+            viewModel.eliminar(medicament)
+            val missatge = getString(R.string.meds_toast_deleted, medicament.nom)
+            Toast.makeText(requireContext(), missatge, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -81,19 +89,6 @@ class MedicamentsFragment : Fragment() {
             else -> R.id.chipAll
         }
         binding.chipGroupFilters.check(chipId)
-    }
-
-    private fun confirmarEliminar(medicament: Medicament) {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.meds_delete_title, medicament.nom))
-            .setMessage(R.string.meds_delete_message)
-            .setPositiveButton(R.string.meds_delete_yes) { _, _ ->
-                viewModel.eliminar(medicament)
-                val missatge = getString(R.string.meds_toast_deleted, medicament.nom)
-                Toast.makeText(requireContext(), missatge, Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton(R.string.meds_delete_no, null)
-            .show()
     }
 
     override fun onDestroyView() {

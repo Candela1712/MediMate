@@ -18,10 +18,22 @@ class RegisterViewModel : ViewModel() {
     private val _registreCorrecte = MutableLiveData<Boolean>()
     val registreCorrecte: LiveData<Boolean> = _registreCorrecte
 
+    fun validarNom(nom: String) {
+        _errorNom.value = Validador.comprovarNom(nom)
+    }
+
+    fun validarEmail(email: String) {
+        _errorEmail.value = Validador.comprovarEmail(email)
+    }
+
+    fun validarPassword(password: String) {
+        _errorPassword.value = Validador.comprovarPassword(password)
+    }
+
     fun validar(nom: String, email: String, password: String) {
-        val resultatNom = comprovarNom(nom)
-        val resultatEmail = comprovarEmail(email)
-        val resultatPassword = comprovarPassword(password)
+        val resultatNom = Validador.comprovarNom(nom)
+        val resultatEmail = Validador.comprovarEmail(email)
+        val resultatPassword = Validador.comprovarPassword(password)
         _errorNom.value = resultatNom
         _errorEmail.value = resultatEmail
         _errorPassword.value = resultatPassword
@@ -29,28 +41,7 @@ class RegisterViewModel : ViewModel() {
             resultatNom == null && resultatEmail == null && resultatPassword == null
     }
 
-    private fun comprovarNom(nom: String): Int? {
-        val netejat = nom.trim()
-        if (netejat.isEmpty()) return R.string.error_nom_buit
-        if (netejat.length < 2) return R.string.error_nom_curt
-        if (!netejat.all { it.isLetter() || it == ' ' }) return R.string.error_nom_invalid
-        return null
-    }
-
-    private fun comprovarEmail(email: String): Int? {
-        if (email.isBlank()) return R.string.error_email_buit
-        val arroba = email.indexOf("@")
-        val punt = email.lastIndexOf(".")
-        val unaArroba = email.count { it == '@' } == 1
-        if (email.contains(" ") || !unaArroba || arroba < 1 || punt < arroba + 2 || punt == email.length - 1) {
-            return R.string.error_email_invalid
-        }
-        return null
-    }
-
-    private fun comprovarPassword(password: String): Int? {
-        if (password.isEmpty()) return R.string.error_password_buit
-        if (password.length < 8) return R.string.error_password_curta
-        return null
+    fun resultatConsumit() {
+        _registreCorrecte.value = false
     }
 }

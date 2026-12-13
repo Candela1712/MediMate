@@ -3,17 +3,18 @@ package com.candelaortuno.medimate
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModelProvider
+import androidx.core.widget.doAfterTextChanged
 import com.candelaortuno.medimate.databinding.ActivityLoginBinding
 import com.google.android.material.textfield.TextInputLayout
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
-    private lateinit var viewModel: LoginViewModel
+    private val viewModel: LoginViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,8 +27,6 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
 
-        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
-
         viewModel.errorEmail.observe(this) { error ->
             mostrarError(binding.tilEmail, error)
         }
@@ -36,8 +35,16 @@ class LoginActivity : AppCompatActivity() {
         }
         viewModel.loginCorrecte.observe(this) { correcte ->
             if (correcte) {
+                viewModel.resultatConsumit()
                 obrirPrincipal()
             }
+        }
+
+        binding.etEmail.doAfterTextChanged { text ->
+            viewModel.validarEmail(text.toString())
+        }
+        binding.etPassword.doAfterTextChanged { text ->
+            viewModel.validarPassword(text.toString())
         }
 
         binding.btnLogin.setOnClickListener {

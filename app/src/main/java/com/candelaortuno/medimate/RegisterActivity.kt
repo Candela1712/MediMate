@@ -3,17 +3,18 @@ package com.candelaortuno.medimate
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModelProvider
+import androidx.core.widget.doAfterTextChanged
 import com.candelaortuno.medimate.databinding.ActivityRegisterBinding
 import com.google.android.material.textfield.TextInputLayout
 
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
-    private lateinit var viewModel: RegisterViewModel
+    private val viewModel: RegisterViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,8 +27,6 @@ class RegisterActivity : AppCompatActivity() {
             insets
         }
 
-        viewModel = ViewModelProvider(this).get(RegisterViewModel::class.java)
-
         viewModel.errorNom.observe(this) { error ->
             mostrarError(binding.tilName, error)
         }
@@ -39,9 +38,20 @@ class RegisterActivity : AppCompatActivity() {
         }
         viewModel.registreCorrecte.observe(this) { correcte ->
             if (correcte) {
+                viewModel.resultatConsumit()
                 Toast.makeText(this, R.string.register_ok, Toast.LENGTH_SHORT).show()
                 finish()
             }
+        }
+
+        binding.etName.doAfterTextChanged { text ->
+            viewModel.validarNom(text.toString())
+        }
+        binding.etRegisterEmail.doAfterTextChanged { text ->
+            viewModel.validarEmail(text.toString())
+        }
+        binding.etRegisterPassword.doAfterTextChanged { text ->
+            viewModel.validarPassword(text.toString())
         }
 
         binding.btnRegister.setOnClickListener {
