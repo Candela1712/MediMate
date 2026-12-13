@@ -4,16 +4,25 @@
         <item name="colorPrimary">@color/medimate_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/medimate_primary_light</item>
-        <item name="colorSurface">@color/medimate_surface</item>
+        <item name="colorOnPrimaryContainer">@color/medimate_primary_dark</item>
+        <item name="colorSecondary">@color/medimate_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="colorSecondaryContainer">@color/medimate_primary_light</item>
         <item name="colorOnSecondaryContainer">@color/medimate_primary_dark</item>
-        <item name="android:colorBackground">@color/medimate_background</item>
+        <item name="colorSurface">@color/medimate_surface</item>
+        <item name="colorOnSurface">@color/medimate_text</item>
+        <item name="colorOnSurfaceVariant">@color/medimate_text_secondary</item>
+        <item name="colorOutline">@color/medimate_outline</item>
         <item name="colorError">@color/medimate_error</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/medimate_error_container</item>
+        <item name="colorOnErrorContainer">@color/medimate_on_error_container</item>
+        <item name="android:colorBackground">@color/medimate_background</item>
+        <item name="colorOnBackground">@color/medimate_text</item>
         <item name="android:statusBarColor">@color/medimate_background</item>
         <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
     </style>
 
-    <!-- Botó principal -->
     <style name="Widget.MediMate.Button" parent="Widget.Material3.Button">
         <item name="android:minHeight">52dp</item>
         <item name="android:textSize">16sp</item>
@@ -23,7 +32,6 @@
         <item name="backgroundTint">@color/medimate_primary</item>
     </style>
 
-    <!-- Botó amb contorn -->
     <style name="Widget.MediMate.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">52dp</item>
         <item name="android:textSize">16sp</item>
@@ -35,7 +43,6 @@
         <item name="strokeWidth">1.5dp</item>
     </style>
 
-    <!-- Camps de text -->
     <style name="Widget.MediMate.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/medimate_surface</item>
         <item name="boxStrokeColor">@color/medimate_primary</item>
@@ -45,7 +52,6 @@
         <item name="boxCornerRadiusBottomEnd">10dp</item>
     </style>
 
-    <!-- Enllaços -->
     <style name="TextAppearance.MediMate.Link" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/medimate_primary</item>
         <item name="android:textStyle">bold</item>
@@ -56,7 +62,7 @@
         <item name="android:textColor">@color/chip_text_selector</item>
         <item name="chipStrokeColor">@color/medimate_outline</item>
         <item name="chipStrokeWidth">1dp</item>
-        <item name="chipMinHeight">40dp</item>
+        <item name="chipMinHeight">48dp</item>
         <item name="checkedIconVisible">false</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>

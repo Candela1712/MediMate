@@ -8,8 +8,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDialogFragment
+import androidx.fragment.app.activityViewModels
 
 class ConfirmDoseDialogFragment : AppCompatDialogFragment() {
+
+    private val viewModel: DosisViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -18,16 +21,20 @@ class ConfirmDoseDialogFragment : AppCompatDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val name = arguments?.getString("name") ?: "Paracetamol"
-        val time = arguments?.getString("time") ?: "08:00"
-        val dose = arguments?.getString("dose") ?: "1 comprimit"
+        val id = arguments?.getInt("id") ?: 0
+        val name = arguments?.getString("name").orEmpty()
+        val time = arguments?.getString("time").orEmpty()
+        val dose = arguments?.getString("dose").orEmpty()
 
         view.findViewById<TextView>(R.id.tvConfirmTitle).text =
             getString(R.string.confirm_dose_title, name)
         view.findViewById<TextView>(R.id.tvConfirmDetails).text =
             getString(R.string.confirm_dose_details, time, dose)
 
-        view.findViewById<View>(R.id.btnConfirmYes).setOnClickListener { dismiss() }
+        view.findViewById<View>(R.id.btnConfirmYes).setOnClickListener {
+            viewModel.marcarPresa(id)
+            dismiss()
+        }
         view.findViewById<View>(R.id.btnConfirmNo).setOnClickListener { dismiss() }
     }
 
@@ -40,9 +47,10 @@ class ConfirmDoseDialogFragment : AppCompatDialogFragment() {
     }
 
     companion object {
-        fun newInstance(name: String, time: String, dose: String) =
+        fun newInstance(id: Int, name: String, time: String, dose: String) =
             ConfirmDoseDialogFragment().apply {
                 arguments = Bundle().apply {
+                    putInt("id", id)
                     putString("name", name)
                     putString("time", time)
                     putString("dose", dose)

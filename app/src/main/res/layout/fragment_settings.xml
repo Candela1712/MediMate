@@ -111,7 +111,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:textColor="@color/medimate_text_secondary"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     tools:text="Ara al 100 %" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

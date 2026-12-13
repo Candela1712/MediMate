@@ -39,7 +39,7 @@
             android:paddingEnd="10dp"
             android:paddingBottom="4dp"
             android:textColor="@color/medimate_warning"
-            android:textSize="12sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -70,7 +70,6 @@
             app:layout_constraintTop_toBottomOf="@id/tvMedName"
             tools:text="1 comprimit · pautat pel metge" />
 
-        <!-- Es posa a GONE quan la presa ja està feta -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTake"
             style="@style/Widget.MediMate.Button"

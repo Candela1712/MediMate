@@ -44,7 +44,7 @@
                     android:paddingVertical="4dp"
                     android:text="@string/badge_pin"
                     android:textColor="@color/primary"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
             </LinearLayout>
 
             <TextView

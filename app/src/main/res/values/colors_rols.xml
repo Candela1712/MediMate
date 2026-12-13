@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources></resources><?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="medimate_error_container">#FDECEA</color>
+<color name="medimate_on_error_container">#7A1C1C</color>
+</resources>
